@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { config } from './config'
 import { Shell } from './components/ui'
-import { themeById } from './themes'
+import { cardArt, cardById } from './themes'
 import { emptyDetails, type Session } from './types'
 import { Camera } from './screens/Camera'
 import { DetailsForm } from './screens/DetailsForm'
@@ -28,10 +28,12 @@ const newSession = (): Session => ({
 export default function App() {
   const [step, setStep] = useState<Step>('welcome')
   const [s, setS] = useState<Session>(newSession)
+  const [downloadUrl, setDownloadUrl] = useState<string | null>(null)
   const lastTouch = useRef(Date.now())
 
   const reset = useCallback(() => {
     setS(newSession())
+    setDownloadUrl(null)
     setStep('welcome')
   }, [])
 
@@ -55,7 +57,24 @@ export default function App() {
     setStep(st)
   }
 
-  const theme = themeById(s.themeId)
+  const selectCard = (id: string) => {
+    const picked = cardById(id)
+    // Warm the cache for the bigger art the next screens need, while the guest fills in details and takes photos.
+    for (const size of ['screen', 'print'] as const) new Image().src = cardArt(picked, size)
+    setS((cur) => ({
+      ...cur,
+      themeId: id,
+      details: picked.defaultPokeType
+        ? {
+            ...cur.details,
+            type: picked.defaultPokeType,
+            ability1Type: picked.defaultPokeType,
+          }
+        : cur.details,
+    }))
+  }
+
+  const theme = cardById(s.themeId)
   const stepNo = flow.indexOf(step) + 1
 
   const screen = (
@@ -68,7 +87,7 @@ export default function App() {
       className="flex w-full flex-col items-center"
     >
       {step === 'theme' && (
-        <ThemePick selected={s.themeId} onSelect={(id) => setS({ ...s, themeId: id })} onBack={reset} onNext={() => go('details')} />
+        <ThemePick selected={s.themeId} onSelect={selectCard} onBack={reset} onNext={() => go('details')} />
       )}
       {step === 'details' && <DetailsForm theme={theme} details={s.details} onChange={(d) => setS({ ...s, details: d })} onBack={() => go('theme')} onNext={() => go('camera')} />}
       {step === 'camera' && (
@@ -83,9 +102,17 @@ export default function App() {
         <PickShots shots={s.shots} picks={1} picked={s.picked} onChange={(picked) => setS({ ...s, picked })} onBack={() => go('camera')} onNext={() => go('preview')} />
       )}
       {step === 'preview' && (
-        <Preview theme={theme} photo={s.shots[s.picked[0]]} details={s.details} cardId={s.sessionId} onBack={() => go('pick')} onPrinted={() => go('done')} />
+        <Preview
+          theme={theme}
+          photo={s.shots[s.picked[0]]}
+          details={s.details}
+          cardId={s.sessionId}
+          onBack={() => go('pick')}
+          onPrinted={() => go('done')}
+          onShareReady={setDownloadUrl}
+        />
       )}
-      {step === 'done' && <Done onReset={reset} />}
+      {step === 'done' && <Done downloadUrl={downloadUrl} onReset={reset} />}
     </motion.div>
   )
 
