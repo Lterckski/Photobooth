@@ -58,6 +58,7 @@ export const collections: Collection[] = [
   { id: 'steven-universe', name: 'Steven Universe', tagline: 'Crystal Gem portraits', accent: '#eb6b7c', previewCardId: 'su-steven' },
   { id: 'ben-10', name: 'Ben 10', tagline: 'Omnitrix hero editions', accent: '#8ce01f', previewCardId: 'ben10-classic' },
   { id: 'gumball', name: 'Gumball', tagline: 'Elmore comic frames', accent: '#26b6f5', previewCardId: 'gumball-gumball-darwin' },
+  { id: 'sinulog-2027', name: 'Sinulog 2027', tagline: 'Viva Pit Senyor! Cebu Fiesta', accent: '#d91b24', previewCardId: 'sinulog-pit-senyor' },
 ]
 
 export const cardTemplates: CardTemplate[] = [
@@ -1364,6 +1365,126 @@ export const cardTemplates: CardTemplate[] = [
       "color": "#111111",
       "align": "CENTER",
       "sample": "One wild & wonderful family!"
+    }
+  },
+  {
+    "id": "sinulog-pit-senyor",
+    "collectionId": "sinulog-2027",
+    "name": "Pit Senyor!",
+    "tagline": "Viva Pit Senyor! Sinulog 2027!",
+    "accent": "#d91b24",
+    "layout": "standard",
+    "templateImage": "/cards/sinulog-pit-senyor.png",
+    "photo": {
+      "x": 94,
+      "y": 246,
+      "w": 561,
+      "h": 348,
+      "radii": [18, 18, 18, 18]
+    },
+    "nameSlot": {
+      "x": 304,
+      "y": 704,
+      "w": 383,
+      "h": 74,
+      "font": "Fredoka",
+      "style": "Bold",
+      "size": 32,
+      "color": "#ffffff",
+      "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 304,
+      "y": 800,
+      "w": 276,
+      "h": 124,
+      "font": "Fredoka",
+      "style": "SemiBold",
+      "size": 24,
+      "color": "#111111",
+      "align": "CENTER",
+      "sample": "Viva Pit Senyor! Sinulog 2027!"
+    }
+  },
+  {
+    "id": "sinulog-banderitas",
+    "collectionId": "sinulog-2027",
+    "name": "Fiesta Banderitas",
+    "tagline": "One Beat. One Dance. One Vision.",
+    "accent": "#00c2d1",
+    "layout": "standard",
+    "templateImage": "/cards/sinulog-banderitas.png",
+    "photo": {
+      "x": 94,
+      "y": 246,
+      "w": 561,
+      "h": 348,
+      "radii": [18, 18, 18, 18]
+    },
+    "nameSlot": {
+      "x": 304,
+      "y": 704,
+      "w": 383,
+      "h": 74,
+      "font": "Fredoka",
+      "style": "Bold",
+      "size": 32,
+      "color": "#ffffff",
+      "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 304,
+      "y": 800,
+      "w": 276,
+      "h": 124,
+      "font": "Fredoka",
+      "style": "SemiBold",
+      "size": 24,
+      "color": "#111111",
+      "align": "CENTER",
+      "sample": "One Beat. One Dance. One Vision."
+    }
+  },
+  {
+    "id": "sinulog-heritage",
+    "collectionId": "sinulog-2027",
+    "name": "Golden Heritage",
+    "tagline": "Faith. Sustainability. Peace.",
+    "accent": "#f5c242",
+    "layout": "standard",
+    "templateImage": "/cards/sinulog-heritage.png",
+    "photo": {
+      "x": 94,
+      "y": 246,
+      "w": 561,
+      "h": 348,
+      "radii": [18, 18, 18, 18]
+    },
+    "nameSlot": {
+      "x": 304,
+      "y": 704,
+      "w": 383,
+      "h": 74,
+      "font": "Fredoka",
+      "style": "Bold",
+      "size": 32,
+      "color": "#540b0e",
+      "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 304,
+      "y": 800,
+      "w": 276,
+      "h": 124,
+      "font": "Fredoka",
+      "style": "SemiBold",
+      "size": 24,
+      "color": "#111111",
+      "align": "CENTER",
+      "sample": "Faith. Sustainability. Peace."
     }
   }
 ]

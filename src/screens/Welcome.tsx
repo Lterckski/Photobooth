@@ -123,7 +123,7 @@ export function Welcome({ onStart }: { onStart: () => void }) {
         <div className="flex max-w-md flex-col items-start gap-5">
           <Panel className="-rotate-1">
             <p className="font-mono text-lg leading-relaxed font-bold tracking-wide uppercase">
-              Turn your photo into your own trading card, across 25 custom designs!
+              Turn your photo into your own trading card, across 28 custom designs!
             </p>
           </Panel>
           <motion.div {...rise(0.15)} whileHover={{ rotate: -2, scale: 1.05 }} className="bg-puce px-6 py-3 font-mono text-xl font-bold text-white">
@@ -135,7 +135,7 @@ export function Welcome({ onStart }: { onStart: () => void }) {
             </motion.div>
           </motion.div>
           <motion.div {...rise(0.35)} className="mt-2 font-mono text-sm font-bold tracking-widest text-ink/70 uppercase">
-            6 collections included
+            {collections.length} collections included
           </motion.div>
           <div className="grid grid-cols-3 gap-2.5">
             {collections.map((col, i) => {
