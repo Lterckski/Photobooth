@@ -46,7 +46,7 @@ Card layouts:
 
 ## Where to change things
 
-- `src/config.ts`: booth name, outlet name, price, number of shots, timers, character limits.
+- `src/config.ts`: booth name, price, number of shots, timers, character limits.
 - `src/themes.ts`: theme colours, fonts and card titles.
 - `public/themes/<theme>/logo.png`: each theme's logo (transparent PNG). Replace a file to change a logo; delete it and the theme shows its name in text instead. These are third-party brands: the business needs permission to use them on paid prints.
 - `src/print/TradingCard.tsx`: the card layout.

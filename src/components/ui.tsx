@@ -7,7 +7,6 @@ export function Shell({ children, step, totalSteps }: { children: ReactNode; ste
     <div className="flex h-full flex-col">
       <motion.header initial={{ y: -80 }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 24 }} className="flex items-end justify-between bg-paper/95 px-10 pt-5 pb-4 shadow-md">
         <div>
-          <div className="font-mono text-xs tracking-[0.3em] text-ink/60 uppercase">{config.outletName}</div>
           <div className="font-display text-4xl tracking-tight uppercase">{config.boothName}</div>
         </div>
         {step && totalSteps ? (
