@@ -4,7 +4,7 @@ import { Btn, Panel, Shell } from '../components/ui'
 import { OutputPreview } from '../components/OutputPreview'
 import { samplePhoto } from '../components/samplePhoto'
 import { emptyDetails, type Details } from '../types'
-import { cardArt, cardById, collections } from '../themes'
+import { cardArt, cardById, cardTemplates, collections } from '../themes'
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 30 },
@@ -28,11 +28,11 @@ interface HeroCardSpec {
 }
 
 const heroCards: HeroCardSpec[] = [
-  // Back row (Adventure Time, Powerpuff Girls, Steven Universe)
+  // Back row (Retro & Cozy, Pop Trio, Sinulog 2027)
   {
-    cardId: 'at-bmo',
+    cardId: 'retro-gamer',
     hue: 165,
-    details: { ...emptyDetails(), name: 'FINN' },
+    details: { ...emptyDetails(), name: 'ALEX' },
     className: 'top-2 left-0 z-10',
     maxW: 200,
     maxH: 280,
@@ -44,7 +44,7 @@ const heroCards: HeroCardSpec[] = [
     floatDur: 4.3,
   },
   {
-    cardId: 'ppg-blossom',
+    cardId: 'pop-leader',
     hue: 335,
     details: { ...emptyDetails(), name: 'CHLOE' },
     className: 'top-0 left-1/2 -translate-x-1/2 z-10',
@@ -58,7 +58,7 @@ const heroCards: HeroCardSpec[] = [
     floatDur: 3.9,
   },
   {
-    cardId: 'su-steven',
+    cardId: 'sinulog-pit-senyor',
     hue: 350,
     details: { ...emptyDetails(), name: 'LUNA' },
     className: 'top-2 right-0 z-10',
@@ -71,10 +71,10 @@ const heroCards: HeroCardSpec[] = [
     floatAmp: -9,
     floatDur: 4.5,
   },
-  // Front row (Ben 10, Pokémon, Gumball)
+  // Front row (Career, Dynamic Duos, Elemental)
   {
-    cardId: 'ben10-ultimate-alien',
-    hue: 115,
+    cardId: 'career-engineer',
+    hue: 215,
     details: { ...emptyDetails(), name: 'HAROLD' },
     className: 'bottom-2 left-3 z-20',
     maxW: 210,
@@ -87,7 +87,7 @@ const heroCards: HeroCardSpec[] = [
     floatDur: 4.1,
   },
   {
-    cardId: 'gumball-gumball-darwin',
+    cardId: 'duos-bestie',
     hue: 200,
     details: { ...emptyDetails(), name: 'MAYA' },
     className: 'bottom-2 right-3 z-20',
@@ -123,7 +123,7 @@ export function Welcome({ onStart }: { onStart: () => void }) {
         <div className="flex max-w-md flex-col items-start gap-5">
           <Panel className="-rotate-1">
             <p className="font-mono text-lg leading-relaxed font-bold tracking-wide uppercase">
-              Turn your photo into your own trading card, across 28 custom designs!
+              Turn your photo into your own trading card, across {cardTemplates.length} custom designs!
             </p>
           </Panel>
           <motion.div {...rise(0.15)} whileHover={{ rotate: -2, scale: 1.05 }} className="bg-puce px-6 py-3 font-mono text-xl font-bold text-white">
