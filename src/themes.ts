@@ -1497,11 +1497,11 @@ export const allCardTemplates: CardTemplate[] = [
     "id": "career-engineer",
     "collectionId": "career",
     "name": "Future Engineer",
-    "tagline": "Building tomorrow, one blueprint at a time!",
-    "accent": "#1b5e9e",
+    "tagline": "Padayon! Building tomorrow's world!",
+    "accent": "#0e2944",
     "layout": "standard",
     "templateImage": "/cards/career-engineer.png",
-    "photo": { "x": 94, "y": 138, "w": 561, "h": 446, "radii": [20, 20, 20, 20] },
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [28, 28, 28, 28] },
     "nameSlot": {
       "x": 62, "y": 704, "w": 625, "h": 74,
       "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
@@ -1510,7 +1510,7 @@ export const allCardTemplates: CardTemplate[] = [
     "descSlot": {
       "x": 209, "y": 802, "w": 331, "h": 118,
       "font": "Fredoka", "style": "SemiBold", "size": 23, "color": "#111111", "align": "CENTER",
-      "sample": "Building tomorrow, one blueprint at a time!"
+      "sample": "Padayon! Building tomorrow's world!"
     }
   },
   {
@@ -1518,10 +1518,10 @@ export const allCardTemplates: CardTemplate[] = [
     "collectionId": "career",
     "name": "Future Architect",
     "tagline": "Designing spaces that inspire!",
-    "accent": "#c45d3e",
+    "accent": "#b84d30",
     "layout": "standard",
     "templateImage": "/cards/career-architect.png",
-    "photo": { "x": 94, "y": 138, "w": 561, "h": 446, "radii": [20, 20, 20, 20] },
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [28, 28, 28, 28] },
     "nameSlot": {
       "x": 62, "y": 704, "w": 625, "h": 74,
       "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
@@ -1541,7 +1541,7 @@ export const allCardTemplates: CardTemplate[] = [
     "accent": "#7c3aed",
     "layout": "standard",
     "templateImage": "/cards/career-developer.png",
-    "photo": { "x": 94, "y": 138, "w": 561, "h": 446, "radii": [20, 20, 20, 20] },
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [22, 22, 22, 22] },
     "nameSlot": {
       "x": 62, "y": 704, "w": 625, "h": 74,
       "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
@@ -1561,7 +1561,7 @@ export const allCardTemplates: CardTemplate[] = [
     "accent": "#0d9488",
     "layout": "standard",
     "templateImage": "/cards/career-nurse.png",
-    "photo": { "x": 94, "y": 138, "w": 561, "h": 446, "radii": [20, 20, 20, 20] },
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [28, 28, 28, 28] },
     "nameSlot": {
       "x": 62, "y": 704, "w": 625, "h": 74,
       "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
@@ -1578,10 +1578,10 @@ export const allCardTemplates: CardTemplate[] = [
     "collectionId": "career",
     "name": "Future CPA",
     "tagline": "Balancing dreams & big goals!",
-    "accent": "#065f46",
+    "accent": "#064e3b",
     "layout": "standard",
     "templateImage": "/cards/career-accountant.png",
-    "photo": { "x": 94, "y": 138, "w": 561, "h": 446, "radii": [20, 20, 20, 20] },
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [28, 28, 28, 28] },
     "nameSlot": {
       "x": 62, "y": 704, "w": 625, "h": 74,
       "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
@@ -1598,10 +1598,10 @@ export const allCardTemplates: CardTemplate[] = [
     "collectionId": "career",
     "name": "Future Educator",
     "tagline": "Shaping bright minds every day!",
-    "accent": "#d97706",
+    "accent": "#e59216",
     "layout": "standard",
     "templateImage": "/cards/career-educator.png",
-    "photo": { "x": 94, "y": 138, "w": 561, "h": 446, "radii": [20, 20, 20, 20] },
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [24, 24, 24, 24] },
     "nameSlot": {
       "x": 62, "y": 704, "w": 625, "h": 74,
       "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
@@ -1621,7 +1621,7 @@ export const allCardTemplates: CardTemplate[] = [
     "accent": "#6d28d9",
     "layout": "standard",
     "templateImage": "/cards/career-psychologist.png",
-    "photo": { "x": 94, "y": 138, "w": 561, "h": 446, "radii": [20, 20, 20, 20] },
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [28, 28, 28, 28] },
     "nameSlot": {
       "x": 62, "y": 704, "w": 625, "h": 74,
       "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
@@ -1641,7 +1641,7 @@ export const allCardTemplates: CardTemplate[] = [
     "accent": "#7f1d1d",
     "layout": "standard",
     "templateImage": "/cards/career-criminologist.png",
-    "photo": { "x": 94, "y": 138, "w": 561, "h": 446, "radii": [20, 20, 20, 20] },
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [28, 28, 28, 28] },
     "nameSlot": {
       "x": 62, "y": 704, "w": 625, "h": 74,
       "font": "Fredoka", "style": "Bold", "size": 38, "color": "#111111", "align": "CENTER",
