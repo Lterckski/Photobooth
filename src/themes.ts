@@ -476,7 +476,7 @@ export const allCardTemplates: CardTemplate[] = [
   {
     "id": "retro-chill",
     "collectionId": "adventure-time",
-    "name": "The Chill One",
+    "name": "The Dawg",
     "tagline": "Good vibes & golden snacks!",
     "accent": "#f5b82e",
     "layout": "standard",
@@ -566,7 +566,7 @@ export const allCardTemplates: CardTemplate[] = [
   {
     "id": "retro-genius",
     "collectionId": "adventure-time",
-    "name": "The Genius",
+    "name": "The Princess",
     "tagline": "Sweet mind, bright ideas!",
     "accent": "#eb7ab5",
     "layout": "standard",
@@ -656,7 +656,7 @@ export const allCardTemplates: CardTemplate[] = [
   {
     "id": "retro-royal",
     "collectionId": "adventure-time",
-    "name": "The Royal",
+    "name": "The King",
     "tagline": "Coolest crown in the room!",
     "accent": "#59a9eb",
     "layout": "standard",
@@ -1203,9 +1203,9 @@ export const allCardTemplates: CardTemplate[] = [
     "templateImage": "/cards/duos-bestie.png",
     "photo": {
       "x": 94,
-      "y": 138,
+      "y": 210,
       "w": 561,
-      "h": 446,
+      "h": 382,
       "radii": [
         20,
         20,
@@ -1248,9 +1248,9 @@ export const allCardTemplates: CardTemplate[] = [
     "templateImage": "/cards/duos-spooky-cute.png",
     "photo": {
       "x": 94,
-      "y": 138,
+      "y": 210,
       "w": 561,
-      "h": 446,
+      "h": 382,
       "radii": [
         20,
         20,
@@ -1293,9 +1293,9 @@ export const allCardTemplates: CardTemplate[] = [
     "templateImage": "/cards/duos-golden-heart.png",
     "photo": {
       "x": 94,
-      "y": 138,
+      "y": 210,
       "w": 561,
-      "h": 446,
+      "h": 382,
       "radii": [
         20,
         20,
@@ -1338,14 +1338,14 @@ export const allCardTemplates: CardTemplate[] = [
     "templateImage": "/cards/duos-squad.png",
     "photo": {
       "x": 94,
-      "y": 138,
+      "y": 210,
       "w": 561,
-      "h": 446,
+      "h": 382,
       "radii": [
-        20,
-        20,
-        20,
-        20
+        16,
+        16,
+        16,
+        16
       ]
     },
     "nameSlot": {
