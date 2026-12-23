@@ -1,6 +1,6 @@
 // Business settings for the demo. Later these come from the admin dashboard.
 export const config = {
-  boothName: 'KD.STUDIO',
+  boothName: 'KD.STUDIOS',
   priceLabel: 'Php 79.00',
   shotsPerSession: 6,
   countdownSeconds: 3,

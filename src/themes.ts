@@ -6,6 +6,7 @@ export interface Collection {
   tagline: string
   accent: string
   previewCardId: string
+  hidden?: boolean
 }
 
 export interface RectBox {
@@ -51,16 +52,22 @@ export interface CardTemplate {
   poke?: PokeSlots
 }
 
-export const collections: Collection[] = [
-  { id: 'pokemon', name: 'Pokémon', tagline: 'Holographic starter set', accent: '#f2c830', previewCardId: 'pokemon-fire' },
-  { id: 'adventure-time', name: 'Adventure Time', tagline: 'Land of Ooo frames', accent: '#59c4a6', previewCardId: 'at-bmo' },
-  { id: 'powerpuff-girls', name: 'Powerpuff Girls', tagline: 'Sugar, spice & everything nice', accent: '#f26b9c', previewCardId: 'ppg-blossom' },
-  { id: 'steven-universe', name: 'Steven Universe', tagline: 'Crystal Gem portraits', accent: '#eb6b7c', previewCardId: 'su-steven' },
-  { id: 'ben-10', name: 'Ben 10', tagline: 'Omnitrix hero editions', accent: '#8ce01f', previewCardId: 'ben10-classic' },
-  { id: 'gumball', name: 'Gumball', tagline: 'Elmore comic frames', accent: '#26b6f5', previewCardId: 'gumball-gumball-darwin' },
+export const allCollections: Collection[] = [
+  { id: 'pokemon', name: 'Elemental', tagline: 'Holographic starter set', accent: '#f2c830', previewCardId: 'pokemon-fire' },
+  { id: 'adventure-time', name: 'Retro & Cozy', tagline: 'Pixel & doodle archetypes', accent: '#59c4a6', previewCardId: 'retro-gamer' },
+  { id: 'powerpuff-girls', name: 'Pop Trio', tagline: 'Bold stripes & sweet vibes', accent: '#f26b9c', previewCardId: 'pop-leader' },
+  { id: 'steven-universe', name: 'Steven Universe', tagline: 'Crystal Gem portraits', accent: '#eb6b7c', previewCardId: 'su-steven', hidden: true },
+  { id: 'ben-10', name: 'Ben 10', tagline: 'Omnitrix hero editions', accent: '#8ce01f', previewCardId: 'ben10-classic', hidden: true },
+  { id: 'gumball', name: 'Dynamic Duos', tagline: 'Comic frames & buddy energy', accent: '#26b6f5', previewCardId: 'duos-bestie' },
+  { id: 'sinulog-2027', name: 'Sinulog 2027', tagline: 'Viva Pit Senyor! Cebu Fiesta', accent: '#d91b24', previewCardId: 'sinulog-pit-senyor' },
+  { id: 'career', name: 'Career', tagline: 'Future CIT-U Technologians', accent: '#800000', previewCardId: 'career-engineer' },
 ]
 
-export const cardTemplates: CardTemplate[] = [
+const hiddenCollectionIds = new Set(allCollections.filter((c) => c.hidden).map((c) => c.id))
+
+export const collections: Collection[] = allCollections.filter((c) => !c.hidden)
+
+export const allCardTemplates: CardTemplate[] = [
   {
     "id": "pokemon-fire",
     "collectionId": "pokemon",
@@ -422,13 +429,13 @@ export const cardTemplates: CardTemplate[] = [
     }
   },
   {
-    "id": "at-bmo",
+    "id": "retro-gamer",
     "collectionId": "adventure-time",
-    "name": "BMO",
-    "tagline": "Loves games & skateboards!",
+    "name": "The Gamer",
+    "tagline": "Always ready for player two!",
     "accent": "#59c4a6",
     "layout": "standard",
-    "templateImage": "/cards/at-bmo.png",
+    "templateImage": "/cards/retro-gamer.png",
     "photo": {
       "x": 62,
       "y": 112,
@@ -463,17 +470,17 @@ export const cardTemplates: CardTemplate[] = [
       "size": 28,
       "color": "#0e3b35",
       "align": "CENTER",
-      "sample": "Loves games & skateboards!"
+      "sample": "Always ready for player two!"
     }
   },
   {
-    "id": "at-jake",
+    "id": "retro-chill",
     "collectionId": "adventure-time",
-    "name": "Jake",
-    "tagline": "Can stretch into anything!",
+    "name": "The Dawg",
+    "tagline": "Good vibes & golden snacks!",
     "accent": "#f5b82e",
     "layout": "standard",
-    "templateImage": "/cards/at-jake.png",
+    "templateImage": "/cards/retro-chill.png",
     "photo": {
       "x": 62,
       "y": 112,
@@ -508,17 +515,17 @@ export const cardTemplates: CardTemplate[] = [
       "size": 27,
       "color": "#2a1606",
       "align": "CENTER",
-      "sample": "Can stretch into anything!"
+      "sample": "Good vibes & golden snacks!"
     }
   },
   {
-    "id": "at-finn",
+    "id": "retro-explorer",
     "collectionId": "adventure-time",
-    "name": "Finn",
-    "tagline": "Mathematical hero!",
+    "name": "The Explorer",
+    "tagline": "Always down for an adventure!",
     "accent": "#2d9ee0",
     "layout": "standard",
-    "templateImage": "/cards/at-finn.png",
+    "templateImage": "/cards/retro-explorer.png",
     "photo": {
       "x": 107,
       "y": 154,
@@ -553,17 +560,17 @@ export const cardTemplates: CardTemplate[] = [
       "size": 27,
       "color": "#10223a",
       "align": "CENTER",
-      "sample": "Mathematical hero!"
+      "sample": "Always down for an adventure!"
     }
   },
   {
-    "id": "at-pb",
+    "id": "retro-genius",
     "collectionId": "adventure-time",
-    "name": "Princess Bubblegum",
-    "tagline": "Sweetest scientist around!",
+    "name": "The Princess",
+    "tagline": "Sweet mind, bright ideas!",
     "accent": "#eb7ab5",
     "layout": "standard",
-    "templateImage": "/cards/at-pb.png",
+    "templateImage": "/cards/retro-genius.png",
     "photo": {
       "x": 112,
       "y": 204,
@@ -598,17 +605,17 @@ export const cardTemplates: CardTemplate[] = [
       "size": 27,
       "color": "#2b0f24",
       "align": "CENTER",
-      "sample": "Sweetest scientist around!"
+      "sample": "Sweet mind, bright ideas!"
     }
   },
   {
-    "id": "at-marceline",
+    "id": "retro-rebel",
     "collectionId": "adventure-time",
-    "name": "Marceline",
-    "tagline": "Rocks out all night long!",
+    "name": "The Rebel",
+    "tagline": "Midnight vibes & rockstar energy!",
     "accent": "#a61c2b",
     "layout": "standard",
-    "templateImage": "/cards/at-marceline.png",
+    "templateImage": "/cards/retro-rebel.png",
     "photo": {
       "x": 105,
       "y": 150,
@@ -643,17 +650,17 @@ export const cardTemplates: CardTemplate[] = [
       "size": 27,
       "color": "#fff3b0",
       "align": "CENTER",
-      "sample": "Rocks out all night long!"
+      "sample": "Midnight vibes & rockstar energy!"
     }
   },
   {
-    "id": "at-ice-king",
+    "id": "retro-royal",
     "collectionId": "adventure-time",
-    "name": "Ice King",
-    "tagline": "Coolest royal in Ooo!",
+    "name": "The King",
+    "tagline": "Coolest crown in the room!",
     "accent": "#59a9eb",
     "layout": "standard",
-    "templateImage": "/cards/at-ice-king.png",
+    "templateImage": "/cards/retro-royal.png",
     "photo": {
       "x": 107,
       "y": 156,
@@ -688,17 +695,17 @@ export const cardTemplates: CardTemplate[] = [
       "size": 27,
       "color": "#0f2340",
       "align": "CENTER",
-      "sample": "Coolest royal in Ooo!"
+      "sample": "Coolest crown in the room!"
     }
   },
   {
-    "id": "ppg-blossom",
+    "id": "pop-leader",
     "collectionId": "powerpuff-girls",
-    "name": "Blossom",
-    "tagline": "Sugar, spice & leadership!",
+    "name": "The Leader",
+    "tagline": "Bold heart & star energy!",
     "accent": "#f26b9c",
     "layout": "standard",
-    "templateImage": "/cards/ppg-blossom.png",
+    "templateImage": "/cards/pop-leader.png",
     "photo": {
       "x": 94,
       "y": 118,
@@ -733,17 +740,17 @@ export const cardTemplates: CardTemplate[] = [
       "size": 27,
       "color": "#1a1014",
       "align": "CENTER",
-      "sample": "Sugar, spice & leadership!"
+      "sample": "Bold heart & star energy!"
     }
   },
   {
-    "id": "ppg-bubbles",
+    "id": "pop-sweetheart",
     "collectionId": "powerpuff-girls",
-    "name": "Bubbles",
-    "tagline": "Sweet as sugar, bubbly too!",
+    "name": "The Sweetheart",
+    "tagline": "Kind vibes & sunny smiles!",
     "accent": "#4fb3f6",
     "layout": "standard",
-    "templateImage": "/cards/ppg-bubbles.png",
+    "templateImage": "/cards/pop-sweetheart.png",
     "photo": {
       "x": 94,
       "y": 118,
@@ -778,17 +785,17 @@ export const cardTemplates: CardTemplate[] = [
       "size": 27,
       "color": "#1a1014",
       "align": "CENTER",
-      "sample": "Sweet as sugar, bubbly too!"
+      "sample": "Kind vibes & sunny smiles!"
     }
   },
   {
-    "id": "ppg-buttercup",
+    "id": "pop-fierce",
     "collectionId": "powerpuff-girls",
-    "name": "Buttercup",
-    "tagline": "Toughest fighter in town!",
+    "name": "The Fierce One",
+    "tagline": "Unstoppable spark & style!",
     "accent": "#45c466",
     "layout": "standard",
-    "templateImage": "/cards/ppg-buttercup.png",
+    "templateImage": "/cards/pop-fierce.png",
     "photo": {
       "x": 94,
       "y": 118,
@@ -823,17 +830,17 @@ export const cardTemplates: CardTemplate[] = [
       "size": 27,
       "color": "#1a1014",
       "align": "CENTER",
-      "sample": "Toughest fighter in town!"
+      "sample": "Unstoppable spark & style!"
     }
   },
   {
-    "id": "ppg-trio",
+    "id": "pop-dream-team",
     "collectionId": "powerpuff-girls",
-    "name": "All Three",
-    "tagline": "Saving the day before bedtime!",
+    "name": "The Dream Team",
+    "tagline": "Better together, every frame!",
     "accent": "#e63e62",
     "layout": "standard",
-    "templateImage": "/cards/ppg-trio.png",
+    "templateImage": "/cards/pop-dream-team.png",
     "photo": {
       "x": 94,
       "y": 118,
@@ -868,7 +875,7 @@ export const cardTemplates: CardTemplate[] = [
       "size": 27,
       "color": "#1a1014",
       "align": "CENTER",
-      "sample": "Saving the day before bedtime!"
+      "sample": "Better together, every frame!"
     }
   },
   {
@@ -1187,13 +1194,13 @@ export const cardTemplates: CardTemplate[] = [
     }
   },
   {
-    "id": "gumball-gumball-darwin",
+    "id": "duos-bestie",
     "collectionId": "gumball",
-    "name": "Gumball & Darwin",
+    "name": "The Bestie",
     "tagline": "Best buds through every chaos!",
     "accent": "#26b6f5",
     "layout": "standard",
-    "templateImage": "/cards/gumball-gumball-darwin.png",
+    "templateImage": "/cards/duos-bestie.png",
     "photo": {
       "x": 94,
       "y": 210,
@@ -1207,22 +1214,22 @@ export const cardTemplates: CardTemplate[] = [
       ]
     },
     "nameSlot": {
-      "x": 304,
+      "x": 62,
       "y": 704,
-      "w": 383,
+      "w": 625,
       "h": 74,
       "font": "Fredoka",
       "style": "Bold",
-      "size": 32,
+      "size": 38,
       "color": "#ffffff",
       "align": "CENTER",
       "sample": "YOUR NAME HERE"
     },
     "descSlot": {
-      "x": 304,
-      "y": 800,
-      "w": 276,
-      "h": 124,
+      "x": 209,
+      "y": 802,
+      "w": 331,
+      "h": 118,
       "font": "Fredoka",
       "style": "SemiBold",
       "size": 24,
@@ -1232,13 +1239,13 @@ export const cardTemplates: CardTemplate[] = [
     }
   },
   {
-    "id": "gumball-darwin-carrie",
+    "id": "duos-spooky-cute",
     "collectionId": "gumball",
-    "name": "Darwin & Carrie",
-    "tagline": "Boo-tifully sweet duo!",
+    "name": "The Spooky Cute",
+    "tagline": "Boo-tifully sweet & iconic!",
     "accent": "#9e7bff",
     "layout": "standard",
-    "templateImage": "/cards/gumball-darwin-carrie.png",
+    "templateImage": "/cards/duos-spooky-cute.png",
     "photo": {
       "x": 94,
       "y": 210,
@@ -1252,38 +1259,38 @@ export const cardTemplates: CardTemplate[] = [
       ]
     },
     "nameSlot": {
-      "x": 304,
+      "x": 62,
       "y": 704,
-      "w": 383,
+      "w": 625,
       "h": 74,
       "font": "Fredoka",
       "style": "Bold",
-      "size": 32,
+      "size": 38,
       "color": "#ffffff",
       "align": "CENTER",
       "sample": "YOUR NAME HERE"
     },
     "descSlot": {
-      "x": 304,
-      "y": 800,
-      "w": 276,
-      "h": 124,
+      "x": 209,
+      "y": 802,
+      "w": 331,
+      "h": 118,
       "font": "Fredoka",
       "style": "SemiBold",
       "size": 24,
       "color": "#111111",
       "align": "CENTER",
-      "sample": "Boo-tifully sweet duo!"
+      "sample": "Boo-tifully sweet & iconic!"
     }
   },
   {
-    "id": "gumball-penny-gumball",
+    "id": "duos-golden-heart",
     "collectionId": "gumball",
-    "name": "Penny & Gumball",
-    "tagline": "Out of my shell for you!",
+    "name": "The Golden Heart",
+    "tagline": "Shining bright wherever you go!",
     "accent": "#e84a5f",
     "layout": "standard",
-    "templateImage": "/cards/gumball-penny-gumball.png",
+    "templateImage": "/cards/duos-golden-heart.png",
     "photo": {
       "x": 94,
       "y": 210,
@@ -1297,38 +1304,38 @@ export const cardTemplates: CardTemplate[] = [
       ]
     },
     "nameSlot": {
-      "x": 304,
+      "x": 62,
       "y": 704,
-      "w": 383,
+      "w": 625,
       "h": 74,
       "font": "Fredoka",
       "style": "Bold",
-      "size": 32,
+      "size": 38,
       "color": "#ffffff",
       "align": "CENTER",
       "sample": "YOUR NAME HERE"
     },
     "descSlot": {
-      "x": 304,
-      "y": 800,
-      "w": 276,
-      "h": 124,
+      "x": 209,
+      "y": 802,
+      "w": 331,
+      "h": 118,
       "font": "Fredoka",
       "style": "SemiBold",
       "size": 24,
       "color": "#111111",
       "align": "CENTER",
-      "sample": "Out of my shell for you!"
+      "sample": "Shining bright wherever you go!"
     }
   },
   {
-    "id": "gumball-wattersons",
+    "id": "duos-squad",
     "collectionId": "gumball",
-    "name": "Gumball & his Family",
-    "tagline": "One wild & wonderful family!",
+    "name": "The Squad",
+    "tagline": "One wild & wonderful crew!",
     "accent": "#3b9df2",
     "layout": "standard",
-    "templateImage": "/cards/gumball-wattersons.png",
+    "templateImage": "/cards/duos-squad.png",
     "photo": {
       "x": 94,
       "y": 210,
@@ -1342,31 +1349,313 @@ export const cardTemplates: CardTemplate[] = [
       ]
     },
     "nameSlot": {
-      "x": 304,
+      "x": 62,
       "y": 704,
-      "w": 383,
+      "w": 625,
       "h": 74,
       "font": "Fredoka",
       "style": "Bold",
-      "size": 32,
+      "size": 38,
       "color": "#ffffff",
       "align": "CENTER",
       "sample": "YOUR NAME HERE"
     },
     "descSlot": {
-      "x": 304,
-      "y": 800,
-      "w": 276,
-      "h": 124,
+      "x": 209,
+      "y": 802,
+      "w": 331,
+      "h": 118,
       "font": "Fredoka",
       "style": "SemiBold",
       "size": 24,
       "color": "#111111",
       "align": "CENTER",
-      "sample": "One wild & wonderful family!"
+      "sample": "One wild & wonderful crew!"
+    }
+  },
+  {
+    "id": "sinulog-pit-senyor",
+    "collectionId": "sinulog-2027",
+    "name": "Pit Senyor!",
+    "tagline": "Viva Pit Senyor! Sinulog 2027!",
+    "accent": "#d91b24",
+    "layout": "standard",
+    "templateImage": "/cards/sinulog-pit-senyor.png",
+    "photo": {
+      "x": 94,
+      "y": 246,
+      "w": 561,
+      "h": 348,
+      "radii": [18, 18, 18, 18]
+    },
+    "nameSlot": {
+      "x": 62,
+      "y": 704,
+      "w": 625,
+      "h": 74,
+      "font": "Fredoka",
+      "style": "Bold",
+      "size": 38,
+      "color": "#ffffff",
+      "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 209,
+      "y": 802,
+      "w": 331,
+      "h": 118,
+      "font": "Fredoka",
+      "style": "SemiBold",
+      "size": 24,
+      "color": "#111111",
+      "align": "CENTER",
+      "sample": "Viva Pit Senyor! Sinulog 2027!"
+    }
+  },
+  {
+    "id": "sinulog-banderitas",
+    "collectionId": "sinulog-2027",
+    "name": "Fiesta Banderitas",
+    "tagline": "One Beat. One Dance. One Vision.",
+    "accent": "#00c2d1",
+    "layout": "standard",
+    "templateImage": "/cards/sinulog-banderitas.png",
+    "photo": {
+      "x": 94,
+      "y": 246,
+      "w": 561,
+      "h": 348,
+      "radii": [18, 18, 18, 18]
+    },
+    "nameSlot": {
+      "x": 62,
+      "y": 704,
+      "w": 625,
+      "h": 74,
+      "font": "Fredoka",
+      "style": "Bold",
+      "size": 38,
+      "color": "#ffffff",
+      "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 209,
+      "y": 802,
+      "w": 331,
+      "h": 118,
+      "font": "Fredoka",
+      "style": "SemiBold",
+      "size": 24,
+      "color": "#111111",
+      "align": "CENTER",
+      "sample": "One Beat. One Dance. One Vision."
+    }
+  },
+  {
+    "id": "sinulog-heritage",
+    "collectionId": "sinulog-2027",
+    "name": "Golden Heritage",
+    "tagline": "Faith. Sustainability. Peace.",
+    "accent": "#f5c242",
+    "layout": "standard",
+    "templateImage": "/cards/sinulog-heritage.png",
+    "photo": {
+      "x": 94,
+      "y": 246,
+      "w": 561,
+      "h": 348,
+      "radii": [18, 18, 18, 18]
+    },
+    "nameSlot": {
+      "x": 62,
+      "y": 704,
+      "w": 625,
+      "h": 74,
+      "font": "Fredoka",
+      "style": "Bold",
+      "size": 38,
+      "color": "#540b0e",
+      "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 209,
+      "y": 802,
+      "w": 331,
+      "h": 118,
+      "font": "Fredoka",
+      "style": "SemiBold",
+      "size": 24,
+      "color": "#111111",
+      "align": "CENTER",
+      "sample": "Faith. Sustainability. Peace."
+    }
+  },
+  {
+    "id": "career-engineer",
+    "collectionId": "career",
+    "name": "Future Engineer",
+    "tagline": "Padayon! Building tomorrow's world!",
+    "accent": "#0e2944",
+    "layout": "standard",
+    "templateImage": "/cards/career-engineer.png",
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [28, 28, 28, 28] },
+    "nameSlot": {
+      "x": 62, "y": 704, "w": 625, "h": 74,
+      "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 209, "y": 802, "w": 331, "h": 118,
+      "font": "Fredoka", "style": "SemiBold", "size": 23, "color": "#111111", "align": "CENTER",
+      "sample": "Padayon! Building tomorrow's world!"
+    }
+  },
+  {
+    "id": "career-architect",
+    "collectionId": "career",
+    "name": "Future Architect",
+    "tagline": "Designing spaces that inspire!",
+    "accent": "#b84d30",
+    "layout": "standard",
+    "templateImage": "/cards/career-architect.png",
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [28, 28, 28, 28] },
+    "nameSlot": {
+      "x": 62, "y": 704, "w": 625, "h": 74,
+      "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 209, "y": 802, "w": 331, "h": 118,
+      "font": "Fredoka", "style": "SemiBold", "size": 24, "color": "#111111", "align": "CENTER",
+      "sample": "Designing spaces that inspire!"
+    }
+  },
+  {
+    "id": "career-developer",
+    "collectionId": "career",
+    "name": "Future Developer",
+    "tagline": "Turning coffee into clean code!",
+    "accent": "#7c3aed",
+    "layout": "standard",
+    "templateImage": "/cards/career-developer.png",
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [22, 22, 22, 22] },
+    "nameSlot": {
+      "x": 62, "y": 704, "w": 625, "h": 74,
+      "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 209, "y": 802, "w": 331, "h": 118,
+      "font": "Fredoka", "style": "SemiBold", "size": 24, "color": "#111111", "align": "CENTER",
+      "sample": "Turning coffee into clean code!"
+    }
+  },
+  {
+    "id": "career-nurse",
+    "collectionId": "career",
+    "name": "Future Nurse",
+    "tagline": "Healing hands & a caring heart!",
+    "accent": "#0d9488",
+    "layout": "standard",
+    "templateImage": "/cards/career-nurse.png",
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [28, 28, 28, 28] },
+    "nameSlot": {
+      "x": 62, "y": 704, "w": 625, "h": 74,
+      "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 209, "y": 802, "w": 331, "h": 118,
+      "font": "Fredoka", "style": "SemiBold", "size": 24, "color": "#111111", "align": "CENTER",
+      "sample": "Healing hands & a caring heart!"
+    }
+  },
+  {
+    "id": "career-accountant",
+    "collectionId": "career",
+    "name": "Future CPA",
+    "tagline": "Balancing dreams & big goals!",
+    "accent": "#064e3b",
+    "layout": "standard",
+    "templateImage": "/cards/career-accountant.png",
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [28, 28, 28, 28] },
+    "nameSlot": {
+      "x": 62, "y": 704, "w": 625, "h": 74,
+      "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 209, "y": 802, "w": 331, "h": 118,
+      "font": "Fredoka", "style": "SemiBold", "size": 24, "color": "#111111", "align": "CENTER",
+      "sample": "Balancing dreams & big goals!"
+    }
+  },
+  {
+    "id": "career-educator",
+    "collectionId": "career",
+    "name": "Future Educator",
+    "tagline": "Shaping bright minds every day!",
+    "accent": "#e59216",
+    "layout": "standard",
+    "templateImage": "/cards/career-educator.png",
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [24, 24, 24, 24] },
+    "nameSlot": {
+      "x": 62, "y": 704, "w": 625, "h": 74,
+      "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 209, "y": 802, "w": 331, "h": 118,
+      "font": "Fredoka", "style": "SemiBold", "size": 24, "color": "#111111", "align": "CENTER",
+      "sample": "Shaping bright minds every day!"
+    }
+  },
+  {
+    "id": "career-psychologist",
+    "collectionId": "career",
+    "name": "Future Psychologist",
+    "tagline": "Listening with empathy & insight!",
+    "accent": "#6d28d9",
+    "layout": "standard",
+    "templateImage": "/cards/career-psychologist.png",
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [28, 28, 28, 28] },
+    "nameSlot": {
+      "x": 62, "y": 704, "w": 625, "h": 74,
+      "font": "Fredoka", "style": "Bold", "size": 38, "color": "#ffffff", "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 209, "y": 802, "w": 331, "h": 118,
+      "font": "Fredoka", "style": "SemiBold", "size": 24, "color": "#111111", "align": "CENTER",
+      "sample": "Listening with empathy & insight!"
+    }
+  },
+  {
+    "id": "career-criminologist",
+    "collectionId": "career",
+    "name": "Future Criminologist",
+    "tagline": "Serving truth, justice & honor!",
+    "accent": "#7f1d1d",
+    "layout": "standard",
+    "templateImage": "/cards/career-criminologist.png",
+    "photo": { "x": 112, "y": 198, "w": 526, "h": 408, "radii": [28, 28, 28, 28] },
+    "nameSlot": {
+      "x": 62, "y": 704, "w": 625, "h": 74,
+      "font": "Fredoka", "style": "Bold", "size": 38, "color": "#111111", "align": "CENTER",
+      "sample": "YOUR NAME HERE"
+    },
+    "descSlot": {
+      "x": 209, "y": 802, "w": 331, "h": 118,
+      "font": "Fredoka", "style": "SemiBold", "size": 24, "color": "#111111", "align": "CENTER",
+      "sample": "Serving truth, justice & honor!"
     }
   }
 ]
+
+export const cardTemplates: CardTemplate[] = allCardTemplates.filter((c) => !hiddenCollectionIds.has(c.collectionId))
 
 // Card art comes in three sizes. The 750 x 1050 PNG is the print master. The WebP files are for the screen:
 // "thumb" (390 x 546, ~15 KB) for grids and small previews, "screen" (750 x 1050, ~35 KB) for the big previews.
